@@ -143,6 +143,8 @@ def clean_leads(leads_raw: pd.DataFrame, campaign_dim: pd.DataFrame) -> pd.DataF
             "campaign_name": "matched_campaign_name",
         }
     )
+    # Intentionally vectorized: this replaces a tempting .apply(axis=1) campaign-mapping loop.
+    # It is faster on 60K leads and mirrors how the same join would be modeled in SQL/dbt.
     leads = leads.merge(
         campaign_lookup,
         left_on="utm_campaign_lower",

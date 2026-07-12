@@ -1,22 +1,55 @@
 # LearnLoop Marketing Analytics Engineering Assignment
 
-## How To Run
+## At A Glance
 
-1. Install dependencies:
+This repository turns four disconnected marketing extracts into a trusted campaign-day mart for LearnLoop, a fictional online upskilling company running Google and Meta campaigns in India.
+
+The analysis covers January 1 to June 30, 2026 and answers three practical questions:
+
+- Which data quality issues affect trust in the numbers?
+- Which campaigns generated efficient leads, enrolments, and revenue?
+- Where should the marketing team scale, cut, hold, or investigate spend?
+
+## Headline Results
+
+| Metric | Result |
+| --- | ---: |
+| Cleaned leads | 59,706 |
+| Raw duplicate lead rows removed | 896 |
+| Paid media spend | INR 129.67 lakh |
+| Paid attributed leads | 48,347 |
+| Paid attributed enrolments | 1,955 |
+| Paid attributed revenue | INR 36.77 crore |
+| Paid ROAS | 28.36x |
+| Attribution window | 13 days, based on observed P90 lead-to-enrolment gap |
+
+Main recommendation: reallocate budget away from `Meta_Broad_Cloud_IN` and `GL_PMax_AllPrograms_IN`, then scale `Meta_LAL_DataScience_IN` with controlled monitoring. Brand search and retargeting are strong, but should be treated as demand capture / warm-audience channels rather than unlimited scale levers.
+
+## Quick Start
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-2. Run the end-to-end build from the project root:
+Run the full Python pipeline from the project root:
 
 ```bash
 python src/build_learnloop_outputs.py
 ```
 
-3. Outputs are written to `data/output/` and documentation is in `docs/`.
+The command refreshes:
 
-Optional SQL path, using the DuckDB CLI:
+- `data/output/mart_campaign_day.csv`
+- metric extracts in `data/output/`
+- `docs/data_quality_log.md`
+- `docs/findings_and_recs.md`
+- charts in `docs/assets/`
+
+## Optional SQL Path
+
+The SQL is runnable with DuckDB from the project root:
 
 ```bash
 duckdb learnloop.duckdb < sql/00_load_data.sql
@@ -26,54 +59,58 @@ duckdb learnloop.duckdb < sql/03_mart.sql
 duckdb learnloop.duckdb < sql/04_metrics.sql
 ```
 
-## Project Structure
+The Python and DuckDB paths produce the same key mart totals: 2,718 mart rows, 0 duplicate campaign-day keys, INR 129.67 lakh paid spend, 48,347 paid leads, and 1,955 paid attributed enrolments.
 
-- `data/raw/`: untouched source CSVs
-- `data/output/`: generated mart, metrics, audit, and reconciliation extracts
-- `src/build_learnloop_outputs.py`: reproducible Python pipeline
-- `sql/`: runnable DuckDB SQL showing the load, staging, intermediate, mart, and metrics logic
-- `docs/data_quality_log.md`: data audit with issue impact and handling decisions
-- `docs/findings_and_recs.md`: concise findings and top 3 recommendations
-- `docs/assets/`: generated visual diagnostics used in the findings document
+## Repository Map
 
-## Approach Summary
+| Path | Purpose |
+| --- | --- |
+| `data/raw/` | Untouched source CSV extracts |
+| `data/output/` | Generated mart, metrics, audit CSVs, and attribution reconciliation |
+| `src/build_learnloop_outputs.py` | Canonical reproducible Python pipeline |
+| `sql/` | DuckDB load, staging, intermediate, mart, and metrics SQL |
+| `docs/data_quality_log.md` | Data audit with issue size, impact, decision, and rationale |
+| `docs/findings_and_recs.md` | Executive findings and top three actions |
+| `docs/assets/` | Generated visual diagnostics embedded in findings |
+| `notebooks/analysis.ipynb` | Optional companion notebook for exploratory review |
 
-- Data audit profiled all four files across shape, schema, uniqueness, completeness, validity, consistency, and timeliness.
-- Mart grain is one row per `campaign_id` x `date`; pseudo campaign IDs are used for `organic` and `Meta_Unknown_Campaign`.
-- Paid spend is standardized to INR; Meta spend uses the assignment rate of 1 USD = INR 83.
-- Enrolments are first-touch attributed to the lead's acquisition campaign and the lead creation date.
-- Attribution window is 13 days, based on the observed P90 lead-to-enrolment gap after lead deduplication.
+## Modeling Choices
 
-## Key Assumptions
+| Decision | Rationale |
+| --- | --- |
+| Mart grain: `campaign_id + date` | One row per campaign per day, matching the requested campaign-day grain |
+| Meta date conversion | `date_start` is Unix epoch milliseconds at midnight IST, so it is converted to Asia/Kolkata calendar date |
+| Currency normalization | Meta USD spend is converted at 1 USD = INR 83, as specified in the brief |
+| Lead deduplication | 896 duplicate lead rows are exact duplicates, so they are dropped before aggregation and enrolment joins |
+| Campaign matching | Lowercase Meta UTM variants are canonicalized to spend campaign names using a vectorized campaign-dimension join |
+| Organic handling | Organic leads are retained under pseudo-campaign `organic` with zero paid spend |
+| Unknown Meta handling | Facebook leads with `(not set)` campaign are retained under `Meta_Unknown_Campaign` |
+| Enrolment attribution | First-touch attribution to the lead's acquisition campaign and lead creation date |
+| Attribution window | 13 days, based on P90 of observed lead-to-enrolment gap |
 
-1. Meta `date_start` is Unix epoch milliseconds and must be converted to the Asia/Kolkata calendar date.
-2. Meta spend is converted to INR at 83, as specified in the brief.
-3. Exact duplicate lead rows are removed before aggregating leads or joining enrolments.
-4. Lowercase Meta UTM campaign names are canonicalized to the matching Meta spend campaign name.
-5. Organic leads are retained as campaign `organic` with zero ad spend.
-6. Facebook leads with `(not set)` campaign are retained under `Meta_Unknown_Campaign` with zero matched spend.
-7. Orphan enrolments without a matching `lead_id` are excluded from campaign-attributed metrics and retained in the reconciliation output.
-8. Enrolments outside the 13-day attribution window are flagged in reconciliation and excluded from campaign-attributed metrics.
+## Data Quality Findings
 
-## Main Outputs
+The audit documents every issue handled in the pipeline. Highest-impact findings:
 
-- `data/output/mart_campaign_day.csv`
-- `data/output/campaign_summary_metrics.csv`
-- `data/output/campaign_month_metrics.csv`
-- `data/output/monthly_trend_paid.csv`
-- `data/output/monthly_trend_all_sources.csv`
-- `data/output/data_quality_issues.csv`
-- `data/output/enrolment_attribution_reconciliation.csv`
-- `docs/assets/lead_to_enrolment_gap_histogram.png`
-- `docs/assets/campaign_performance_matrix.png`
-- `docs/assets/monthly_paid_trend.png`
+- Meta spend dates are epoch milliseconds and must be converted before joins.
+- Meta spend is USD while Google spend is INR.
+- `leads.csv` contains 896 exact duplicate lead rows.
+- 8,038 Facebook leads use lowercase campaign names that would fragment Meta performance without canonicalization.
+- 493 Facebook leads have `(not set)` campaign values.
+- 30 enrolments are orphan records with no matching `lead_id` in leads.
+- 283 matched enrolments fall outside the 13-day attribution window and are preserved in reconciliation.
 
-## Headline Numbers
+See `docs/data_quality_log.md` for the full issue log and non-issues explicitly checked.
 
-- Cleaned leads: 59,706 from 60,602 raw rows after removing 896 exact duplicate rows.
-- Paid spend: INR 129.67 lakh across Google and Meta.
-- Paid attributed performance: 48,347 leads, 1,955 enrolments, INR 36.77 crore revenue, 28.36x ROAS.
-- All-source attributed performance: 59,706 leads, 2,724 enrolments, INR 51.70 crore revenue.
+## Final Deliverables
+
+- Mart: `data/output/mart_campaign_day.csv`
+- Campaign metrics: `data/output/campaign_summary_metrics.csv`
+- Campaign-month metrics: `data/output/campaign_month_metrics.csv`
+- Monthly trend: `data/output/monthly_trend_paid.csv`
+- Data quality log: `docs/data_quality_log.md`
+- Findings and recommendations: `docs/findings_and_recs.md`
+- Reconciliation: `data/output/enrolment_attribution_reconciliation.csv`
 
 ## Tools Used
 
@@ -83,4 +120,6 @@ duckdb learnloop.duckdb < sql/04_metrics.sql
 - matplotlib
 - DuckDB-compatible SQL
 
-> Note: raw CSVs are committed under `data/raw/` for take-home reproducibility. In a production environment, these extracts would be sourced from a warehouse or data lake and excluded from version control.
+## Production Note
+
+Raw CSVs are committed under `data/raw/` for take-home reproducibility. In production, these extracts would be sourced from a warehouse or data lake and excluded from version control.
