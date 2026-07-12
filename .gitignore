@@ -1,0 +1,13 @@
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.duckdb
+*.duckdb.wal
+
+# Raw CSVs are committed under data/raw/. These top-level copies are source duplicates.
+/google_ads_spend.csv
+/meta_ads_spend.csv
+/leads.csv
+/enrolments.csv
+/*.xlsx
