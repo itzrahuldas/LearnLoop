@@ -1,0 +1,5 @@
+file,shape,schema,key_check,completeness,validity,timeliness
+google_ads_spend.csv,"1,267 rows x 6 cols","date, campaign_id, campaign_name, impressions, clicks, cost_inr",0 duplicate campaign_id/date rows,0 null values,No negative spend/click/impression values; clicks <= impressions,2026-01-01 to 2026-06-30
+meta_ads_spend.csv,"1,267 rows x 6 cols","date_start, campaign_id, campaign_name, impressions, link_clicks, spend_usd",0 duplicate campaign_id/date_start rows,0 null values,No negative spend/click/impression values; clicks <= impressions,2026-01-01 to 2026-06-30 after IST conversion
+leads.csv,"60,602 rows x 7 cols","lead_id, created_ts, utm_source, utm_campaign, program, city, device","896 duplicate lead_id rows; 59,706 unique cleaned leads","11059 null values, all in utm_campaign","Expected sources, programs, devices, and 20 cities",2026-01-01 02:02:16 to 2026-06-30 23:59:40
+enrolments.csv,"3,037 rows x 5 cols","enrolment_id, lead_id, enrolment_date, program, fee_paid_inr",0 duplicate enrolment_id rows; 0 duplicate lead_id rows,0 null values,"Fees INR 99,503 to INR 395,011; no non-positive fees",2026-01-02 to 2026-06-30; 30 orphan lead_ids
