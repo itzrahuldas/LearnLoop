@@ -16,6 +16,13 @@ ORGANIC_CAMPAIGN_NAME = "organic"
 UNKNOWN_META_CAMPAIGN_ID = "META_UNKNOWN"
 UNKNOWN_META_CAMPAIGN_NAME = "Meta_Unknown_Campaign"
 
+ADVICE = {
+    "Meta_LAL_DataScience_IN": "Scale",
+    "Meta_Broad_Cloud_IN": "Cut",
+    "GL_PMax_AllPrograms_IN": "Fix",
+}
+ADVICE_COLORS = {"Scale": "#0aac23", "Fix": "#fbb315", "Cut": "#dc3c3d", "No change": "#b4b8bf"}
+
 EXPECTED_PROGRAMS = {
     "Data Science",
     "AI & ML",
@@ -645,6 +652,23 @@ def create_visualizations(
     fig.savefig(assets_dir / "campaign_performance_matrix.png", dpi=180)
     plt.close(fig)
 
+    ranked = paid.sort_values("roas")
+    advice = ranked["campaign_name"].map(ADVICE).fillna("No change")
+    names = ranked["campaign_name"].where(advice.eq("No change"), ranked["campaign_name"] + "  |  " + advice.str.upper())
+    fig, ax = plt.subplots(figsize=(10, 5.6))
+    ax.axvline(avg_roas, color="#334155", linestyle="--", linewidth=1.2)
+    bars = ax.barh(names, ranked["revenue_inr"] / ranked["spend_inr"], height=0.6, color=advice.map(ADVICE_COLORS))
+    ax.bar_label(bars, fmt="%.1fx", padding=5, color="#334155", bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
+    ax.annotate(f"Paid average {avg_roas:.1f}x", (avg_roas, 0), xytext=(8, -3), textcoords="offset points", color="#334155")
+    ax.set_title("Revenue per rupee of ad spend, January to June 2026", loc="left")
+    ax.set_xlabel("Return on ad spend (13-day attribution window)")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, ranked["roas"].max() * 1.08)
+    fig.tight_layout()
+    fig.savefig(assets_dir / "roas_by_campaign.png", dpi=160)
+    plt.close(fig)
+
     monthly = monthly_paid.copy()
     monthly["spend_lakh"] = monthly["spend_inr"] / 100000
     fig, axes = plt.subplots(3, 1, figsize=(10, 8), sharex=True)
@@ -784,7 +808,7 @@ def write_findings_and_recs(
         "",
         f"This campaign is a cheap-lead trap. It generates the most leads in the account, but almost none of them enrol, creating the worst cost per enrolment at {format_inr(cut['cost_per_enrolment_inr'])} and the lowest ROAS by a wide margin.",
         "",
-        "## Recommendation 3: INVESTIGATE - GL_PMax_AllPrograms_IN",
+        "## Recommendation 3: FIX - GL_PMax_AllPrograms_IN",
         "",
         "THE NUMBERS:",
         "",

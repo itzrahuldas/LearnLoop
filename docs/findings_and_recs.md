@@ -67,7 +67,7 @@ THE RATIONALE:
 
 This campaign is a cheap-lead trap. It generates the most leads in the account, but almost none of them enrol, creating the worst cost per enrolment at INR 35,067 and the lowest ROAS by a wide margin.
 
-## Recommendation 3: INVESTIGATE - GL_PMax_AllPrograms_IN
+## Recommendation 3: FIX - GL_PMax_AllPrograms_IN
 
 THE NUMBERS:
 
