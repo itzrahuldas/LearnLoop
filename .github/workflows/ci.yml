@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the Python pipeline
+        run: python src/build_learnloop_outputs.py
+      - name: Run the SQL files
+        run: python src/run_sql.py
+      - name: Check the attribution window
+        run: python src/check_attribution_window.py
+      - name: Compare the new outputs with the saved ones
+        run: git diff --exit-code -- data/output docs/data_quality_log.md docs/findings_and_recs.md docs/attribution_window.md
+      - name: Run the tests
+        run: pytest

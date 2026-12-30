@@ -1,5 +1,7 @@
 # Which ad campaigns to scale, cut or fix
 
+[![CI](https://github.com/itzrahuldas/LearnLoop/actions/workflows/ci.yml/badge.svg)](https://github.com/itzrahuldas/LearnLoop/actions/workflows/ci.yml)
+
 LearnLoop is a fictional online upskilling company that runs Google and Meta campaigns in India. This project joins its ad spend, leads and enrolments from January to June 2026 and answers one question: where should the ad budget go?
 
 ## The decision
