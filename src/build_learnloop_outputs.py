@@ -555,7 +555,7 @@ def write_data_quality_log(
         "- Enrolment fees are positive and within the range stated in the assignment brief.",
         "- For matched enrolments, enrolment_date is never before lead created_ts date.",
     ]
-    (docs_dir / "data_quality_log.md").write_text("\n".join(lines), encoding="utf-8")
+    (docs_dir / "data_quality_log.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def create_visualizations(
@@ -808,7 +808,7 @@ def write_findings_and_recs(
         "",
         "Meta_Retargeting_AllPrograms_IN and GL_Display_Retargeting_IN are strong, as expected for warm audiences. Scale cautiously only while frequency and incremental lift remain healthy.",
     ]
-    (docs_dir / "findings_and_recs.md").write_text("\n".join(lines), encoding="utf-8")
+    (docs_dir / "findings_and_recs.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -831,8 +831,8 @@ def main() -> None:
         attribution_window_days,
     )
 
-    mart.to_csv(output_dir / "mart_campaign_day.csv", index=False)
-    attribution_reconciliation.to_csv(output_dir / "enrolment_attribution_reconciliation.csv", index=False)
+    mart.to_csv(output_dir / "mart_campaign_day.csv", index=False, lineterminator="\n")
+    attribution_reconciliation.to_csv(output_dir / "enrolment_attribution_reconciliation.csv", index=False, lineterminator="\n")
 
     quality_issues = build_quality_issues(
         google_raw,
@@ -843,7 +843,7 @@ def main() -> None:
         enrolments_joined,
         attribution_window_days,
     )
-    pd.DataFrame(quality_issues).to_csv(output_dir / "data_quality_issues.csv", index=False)
+    pd.DataFrame(quality_issues).to_csv(output_dir / "data_quality_issues.csv", index=False, lineterminator="\n")
 
     profile_rows = build_profile_summary(
         google_raw,
@@ -853,27 +853,27 @@ def main() -> None:
         leads_clean,
         enrolments_joined,
     )
-    pd.DataFrame(profile_rows).to_csv(output_dir / "data_quality_profile.csv", index=False)
+    pd.DataFrame(profile_rows).to_csv(output_dir / "data_quality_profile.csv", index=False, lineterminator="\n")
     write_data_quality_log(docs_dir, profile_rows, quality_issues, enrolments_joined, attribution_window_days)
 
     campaign_summary = aggregate_metrics(mart, ["platform", "campaign_id", "campaign_name"])
     campaign_summary = campaign_summary.sort_values(["platform", "spend_inr", "campaign_name"], ascending=[True, False, True])
-    campaign_summary.to_csv(output_dir / "campaign_summary_metrics.csv", index=False)
+    campaign_summary.to_csv(output_dir / "campaign_summary_metrics.csv", index=False, lineterminator="\n")
 
     mart_for_month = mart.copy()
     mart_for_month["month"] = mart_for_month["date"].dt.to_period("M").astype(str)
     campaign_month = aggregate_metrics(mart_for_month, ["month", "platform", "campaign_id", "campaign_name"])
     campaign_month = campaign_month.sort_values(["month", "platform", "campaign_name"])
-    campaign_month.to_csv(output_dir / "campaign_month_metrics.csv", index=False)
+    campaign_month.to_csv(output_dir / "campaign_month_metrics.csv", index=False, lineterminator="\n")
 
     paid_campaign_mask = mart_for_month["platform"].isin(["google", "meta"]) & ~mart_for_month["campaign_name"].eq(
         UNKNOWN_META_CAMPAIGN_NAME
     )
     monthly_paid = aggregate_metrics(mart_for_month[paid_campaign_mask], ["month"])
-    monthly_paid.to_csv(output_dir / "monthly_trend_paid.csv", index=False)
+    monthly_paid.to_csv(output_dir / "monthly_trend_paid.csv", index=False, lineterminator="\n")
 
     monthly_all_sources = aggregate_metrics(mart_for_month, ["month"])
-    monthly_all_sources.to_csv(output_dir / "monthly_trend_all_sources.csv", index=False)
+    monthly_all_sources.to_csv(output_dir / "monthly_trend_all_sources.csv", index=False, lineterminator="\n")
 
     create_visualizations(docs_dir, campaign_summary, monthly_paid, enrolments_joined, attribution_window_days)
     write_findings_and_recs(docs_dir, campaign_summary, monthly_paid, enrolments_joined, attribution_window_days)
