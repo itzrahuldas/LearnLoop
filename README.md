@@ -1,125 +1,103 @@
-# LearnLoop Marketing Analytics Engineering Assignment
+# Which ad campaigns to scale, cut or fix
 
-## At A Glance
+LearnLoop is a fictional online upskilling company that runs Google and Meta campaigns in India. This project joins its ad spend, leads and enrolments from January to June 2026 and answers one question: where should the ad budget go?
 
-This repository turns four disconnected marketing extracts into a trusted campaign-day mart for LearnLoop, a fictional online upskilling company running Google and Meta campaigns in India.
+## The decision
 
-The analysis covers January 1 to June 30, 2026 and answers three practical questions:
+- **Cut `Meta_Broad_Cloud_IN`.** It has the cheapest leads (INR 91 each) but only 26 of 10,024 enrolled, so one enrolment costs INR 35,067.
+- **Scale `Meta_LAL_DataScience_IN`.** Of the campaigns that reach new people, it has the highest return (34.8x) and the lowest cost per enrolment (INR 4,327).
+- **Fix `GL_PMax_AllPrograms_IN`.** It took 9.1% of the budget and has the second-lowest return.
 
-- Which data quality issues affect trust in the numbers?
-- Which campaigns generated efficient leads, enrolments, and revenue?
-- Where should the marketing team scale, cut, hold, or investigate spend?
+![Return on ad spend of the 14 paid campaigns, with the campaigns to scale, fix and cut in colour](docs/assets/roas_by_campaign.png)
 
-## Headline Results
+Brand search and retargeting have a higher return, but they mostly reach people who already know LearnLoop, so they are not the place for new budget. The one-page version is in [docs/brief.md](docs/brief.md).
+
+## Headline results
 
 | Metric | Result |
 | --- | ---: |
-| Cleaned leads | 59,706 |
-| Raw duplicate lead rows removed | 896 |
 | Paid media spend | INR 129.67 lakh |
-| Paid attributed leads | 48,347 |
-| Paid attributed enrolments | 1,955 |
-| Paid attributed revenue | INR 36.77 crore |
-| Paid ROAS | 28.36x |
-| Attribution window | 13 days, based on observed P90 lead-to-enrolment gap |
+| Paid leads | 48,347 |
+| Paid enrolments (within 13 days of the lead) | 1,955 |
+| Paid revenue (course fees) | INR 36.77 crore |
+| Return on ad spend | 28.36x |
 
-Main recommendation: reallocate budget away from `Meta_Broad_Cloud_IN` and `GL_PMax_AllPrograms_IN`, then scale `Meta_LAL_DataScience_IN` with controlled monitoring. Brand search and retargeting are strong, but should be treated as demand capture / warm-audience channels rather than unlimited scale levers.
+These totals cover the 14 named Google and Meta campaigns. They leave out `META_UNKNOWN`: 486 Facebook leads and 23 enrolments that have no campaign name. They also leave out 10,873 organic leads. The numbers come from `python src/build_learnloop_outputs.py`.
 
-## Quick Start
+## Run it
 
-Install dependencies:
+You need Python 3.11 or newer. On macOS or Linux the first command may be `python3 -m venv .venv`.
 
 ```bash
+git clone https://github.com/itzrahuldas/LearnLoop.git
+cd LearnLoop
+python -m venv .venv
+.venv\Scripts\activate          # Windows; on macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt
+
+python src/build_learnloop_outputs.py       # rebuild the tables, charts and findings
+python src/run_sql.py                       # build the same tables with DuckDB SQL
+python src/check_attribution_window.py      # test the 13-day window
+pytest                                      # run the tests
+streamlit run src/dashboard.py              # open the dashboard
 ```
 
-Run the full Python pipeline from the project root:
+The tests build the campaign-day table twice, once with pandas and once with the SQL files, and check that both give the same 2,718 rows and the same totals.
 
-```bash
-python src/build_learnloop_outputs.py
-```
+## Dashboard
 
-The command refreshes:
+An overview, a campaign comparison and a monthly trend. Paid and unpaid leads are kept apart on every page.
 
-- `data/output/mart_campaign_day.csv`
-- metric extracts in `data/output/`
-- `docs/data_quality_log.md`
-- `docs/findings_and_recs.md`
-- charts in `docs/assets/`
+![Overview page of the Streamlit dashboard](docs/assets/dashboard_overview.png)
 
-## Optional SQL Path
+## Does the 13-day window change the advice?
 
-The SQL is runnable with DuckDB from the project root:
+No. An enrolment counts if it comes within 13 days of the lead, which covers 90% of the observed gaps. The data stops on 30 June, so late enrolments are cut off. I repeated the ranking with other windows, first with all leads and then with only the leads that have 45 days of follow-up:
 
-```bash
-duckdb learnloop.duckdb < sql/00_load_data.sql
-duckdb learnloop.duckdb < sql/01_staging.sql
-duckdb learnloop.duckdb < sql/02_intermediate.sql
-duckdb learnloop.duckdb < sql/03_mart.sql
-duckdb learnloop.duckdb < sql/04_metrics.sql
-```
+| Window | ROAS, all leads | ROAS, leads with 45 days of follow-up | Same advice |
+| --- | ---: | ---: | --- |
+| 7 days | 23.28x | 23.79x | yes |
+| 13 days | 28.36x | 29.20x | yes |
+| 14 days | 28.71x | 29.52x | yes |
+| 30 days | 30.42x | 31.52x | yes |
 
-The Python and DuckDB paths produce the same key mart totals: 2,718 mart rows, 0 duplicate campaign-day keys, INR 129.67 lakh paid spend, 48,347 paid leads, and 1,955 paid attributed enrolments.
+The ranking has some noise. When I resample the days, the cut campaign is last every time, the scale campaign is first among the campaigns that reach new people in 75% of the samples, and the fix campaign is second to last in 82%. The numbers come from `python src/check_attribution_window.py`; the full test is in [docs/attribution_window.md](docs/attribution_window.md).
 
-## Repository Map
+## Data problems found and handled
 
-| Path | Purpose |
+- Meta spend dates are epoch milliseconds at midnight IST and must be converted before joins.
+- Meta spend is in USD and Google spend in INR. Meta is converted at 1 USD = INR 83.
+- `leads.csv` has 896 exact duplicate rows.
+- 8,038 Facebook lead rows use lowercase campaign names that would split Meta results.
+- 493 Facebook lead rows have `(not set)` as the campaign (486 after removing duplicates).
+- 30 enrolments have no matching lead, and 283 come after the 13-day window. Both are kept in the reconciliation file.
+
+See [docs/data_quality_log.md](docs/data_quality_log.md) for every issue and the checks that found nothing.
+
+## Modelling choices
+
+| Decision | Reason |
 | --- | --- |
-| `data/raw/` | Untouched source CSV extracts |
-| `data/output/` | Generated mart, metrics, audit CSVs, and attribution reconciliation |
-| `src/build_learnloop_outputs.py` | Canonical reproducible Python pipeline |
-| `sql/` | DuckDB load, staging, intermediate, mart, and metrics SQL |
-| `docs/data_quality_log.md` | Data audit with issue size, impact, decision, and rationale |
-| `docs/findings_and_recs.md` | Executive findings and top three actions |
-| `docs/assets/` | Generated visual diagnostics embedded in findings |
-| `notebooks/analysis.ipynb` | Optional companion notebook for exploratory review |
+| One row per campaign and day | The grain that spend, leads and enrolments share |
+| Enrolments are credited to the lead's campaign and creation date | Spend and its results land on the same day |
+| 13-day attribution window | 90th percentile of the observed lead-to-enrolment gaps |
+| Campaign names are matched without regard to case | Joins the lowercase Facebook names to the spend file |
+| Organic leads and unnamed Facebook leads stay in the table, but not in the paid totals | Leaving them out would hide demand. Organic leads have no ad spend, and the spend behind the unnamed leads can't be assigned to a campaign |
 
-## Modeling Choices
+## Files
 
-| Decision | Rationale |
+| Path | Content |
 | --- | --- |
-| Mart grain: `campaign_id + date` | One row per campaign per day, matching the requested campaign-day grain |
-| Meta date conversion | `date_start` is Unix epoch milliseconds at midnight IST, so it is converted to Asia/Kolkata calendar date |
-| Currency normalization | Meta USD spend is converted at 1 USD = INR 83, as specified in the brief |
-| Lead deduplication | 896 duplicate lead rows are exact duplicates, so they are dropped before aggregation and enrolment joins |
-| Campaign matching | Lowercase Meta UTM variants are canonicalized to spend campaign names using a vectorized campaign-dimension join |
-| Organic handling | Organic leads are retained under pseudo-campaign `organic` with zero paid spend |
-| Unknown Meta handling | Facebook leads with `(not set)` campaign are retained under `Meta_Unknown_Campaign` |
-| Enrolment attribution | First-touch attribution to the lead's acquisition campaign and lead creation date |
-| Attribution window | 13 days, based on P90 of observed lead-to-enrolment gap |
+| `data/raw/` | The four source files, unchanged |
+| `data/output/` | The campaign-day table, metrics and reconciliation |
+| `src/build_learnloop_outputs.py` | Python pipeline |
+| `src/run_sql.py`, `sql/` | The same steps in DuckDB SQL |
+| `src/check_attribution_window.py` | Attribution window test |
+| `src/dashboard.py` | Streamlit dashboard |
+| `tests/` | Tests for the totals, the SQL match, the advice and the dashboard |
+| `docs/` | Brief, findings, attribution test and data quality log |
+| `notebooks/analysis.ipynb` | Exploration behind the pipeline |
 
-## Data Quality Findings
+## Background
 
-The audit documents every issue handled in the pipeline. Highest-impact findings:
-
-- Meta spend dates are epoch milliseconds and must be converted before joins.
-- Meta spend is USD while Google spend is INR.
-- `leads.csv` contains 896 exact duplicate lead rows.
-- 8,038 Facebook leads use lowercase campaign names that would fragment Meta performance without canonicalization.
-- 493 Facebook leads have `(not set)` campaign values.
-- 30 enrolments are orphan records with no matching `lead_id` in leads.
-- 283 matched enrolments fall outside the 13-day attribution window and are preserved in reconciliation.
-
-See `docs/data_quality_log.md` for the full issue log and non-issues explicitly checked.
-
-## Final Deliverables
-
-- Mart: `data/output/mart_campaign_day.csv`
-- Campaign metrics: `data/output/campaign_summary_metrics.csv`
-- Campaign-month metrics: `data/output/campaign_month_metrics.csv`
-- Monthly trend: `data/output/monthly_trend_paid.csv`
-- Data quality log: `docs/data_quality_log.md`
-- Findings and recommendations: `docs/findings_and_recs.md`
-- Reconciliation: `data/output/enrolment_attribution_reconciliation.csv`
-
-## Tools Used
-
-- Python 3.11
-- pandas
-- numpy
-- matplotlib
-- DuckDB-compatible SQL
-
-## Production Note
-
-Raw CSVs are committed under `data/raw/` for take-home reproducibility. In production, these extracts would be sourced from a warehouse or data lake and excluded from version control.
+This began as a marketing analytics assignment. The raw files are in the repo so that anyone can rebuild every number.
