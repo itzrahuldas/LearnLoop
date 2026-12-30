@@ -1,0 +1,127 @@
+cohort,window_days,campaign_name,spend_inr,leads,enrolments,revenue_inr,roas,roas_rank
+All leads,7,GL_Brand_Search_IN,325519.43,2702,231,44204214.0,135.8,1
+All leads,7,GL_Display_Retargeting_IN,551858.59,2280,96,17506801.0,31.72,3
+All leads,7,GL_PMax_AllPrograms_IN,1180154.85,3143,73,13964239.0,11.83,13
+All leads,7,GL_Search_AIML_IN,1105818.33,2164,114,22895128.0,20.7,7
+All leads,7,GL_Search_Cyber_IN,777613.53,1923,104,13968585.0,17.96,9
+All leads,7,GL_Search_DataScience_IN,1007779.0,2318,118,17488887.0,17.35,10
+All leads,7,GL_Search_MBA_IN,1297879.26,1859,75,26204730.0,20.19,8
+All leads,7,Meta_Broad_Cloud_IN,911750.02,10024,22,2637873.0,2.89,14
+All leads,7,Meta_LAL_DataScience_IN,839344.97,4645,155,23334952.0,27.8,4
+All leads,7,Meta_Prospecting_AIML_IN,1011384.05,3239,117,23485483.0,23.22,6
+All leads,7,Meta_Prospecting_Cyber_IN,699763.87,2637,85,11535203.0,16.48,11
+All leads,7,Meta_Prospecting_DataScience_IN,1401123.0,4777,125,18705862.0,13.35,12
+All leads,7,Meta_Prospecting_MBA_IN,1108788.7,2786,84,29333794.0,26.46,5
+All leads,7,Meta_Retargeting_AllPrograms_IN,748427.6,3850,198,36639148.0,48.95,2
+All leads,13,GL_Brand_Search_IN,325519.43,2702,285,54184190.0,166.45,1
+All leads,13,GL_Display_Retargeting_IN,551858.59,2280,116,21093634.0,38.22,3
+All leads,13,GL_PMax_AllPrograms_IN,1180154.85,3143,91,17470968.0,14.8,13
+All leads,13,GL_Search_AIML_IN,1105818.33,2164,127,25457069.0,23.02,8
+All leads,13,GL_Search_Cyber_IN,777613.53,1923,129,17287296.0,22.23,9
+All leads,13,GL_Search_DataScience_IN,1007779.0,2318,140,20736515.0,20.58,11
+All leads,13,GL_Search_MBA_IN,1297879.26,1859,89,31058095.0,23.93,7
+All leads,13,Meta_Broad_Cloud_IN,911750.02,10024,26,3115507.0,3.42,14
+All leads,13,Meta_LAL_DataScience_IN,839344.97,4645,194,29200330.0,34.79,4
+All leads,13,Meta_Prospecting_AIML_IN,1011384.05,3239,141,28241576.0,27.92,6
+All leads,13,Meta_Prospecting_Cyber_IN,699763.87,2637,111,14987718.0,21.42,10
+All leads,13,Meta_Prospecting_DataScience_IN,1401123.0,4777,157,23574064.0,16.83,12
+All leads,13,Meta_Prospecting_MBA_IN,1108788.7,2786,101,35236944.0,31.78,5
+All leads,13,Meta_Retargeting_AllPrograms_IN,748427.6,3850,248,46090180.0,61.58,2
+All leads,14,GL_Brand_Search_IN,325519.43,2702,292,55306806.0,169.9,1
+All leads,14,GL_Display_Retargeting_IN,551858.59,2280,119,21616843.0,39.17,3
+All leads,14,GL_PMax_AllPrograms_IN,1180154.85,3143,91,17470968.0,14.8,13
+All leads,14,GL_Search_AIML_IN,1105818.33,2164,130,26048858.0,23.56,8
+All leads,14,GL_Search_Cyber_IN,777613.53,1923,131,17566298.0,22.59,9
+All leads,14,GL_Search_DataScience_IN,1007779.0,2318,141,20895467.0,20.73,11
+All leads,14,GL_Search_MBA_IN,1297879.26,1859,90,31434392.0,24.22,7
+All leads,14,Meta_Broad_Cloud_IN,911750.02,10024,26,3115507.0,3.42,14
+All leads,14,Meta_LAL_DataScience_IN,839344.97,4645,196,29515559.0,35.16,4
+All leads,14,Meta_Prospecting_AIML_IN,1011384.05,3239,141,28241576.0,27.92,6
+All leads,14,Meta_Prospecting_Cyber_IN,699763.87,2637,113,15267412.0,21.82,10
+All leads,14,Meta_Prospecting_DataScience_IN,1401123.0,4777,158,23724398.0,16.93,12
+All leads,14,Meta_Prospecting_MBA_IN,1108788.7,2786,102,35598190.0,32.11,5
+All leads,14,Meta_Retargeting_AllPrograms_IN,748427.6,3850,250,46424328.0,62.03,2
+All leads,30,GL_Brand_Search_IN,325519.43,2702,315,59363537.0,182.37,1
+All leads,30,GL_Display_Retargeting_IN,551858.59,2280,125,22767679.0,41.26,3
+All leads,30,GL_PMax_AllPrograms_IN,1180154.85,3143,96,18355129.0,15.55,13
+All leads,30,GL_Search_AIML_IN,1105818.33,2164,139,27849591.0,25.18,8
+All leads,30,GL_Search_Cyber_IN,777613.53,1923,137,18394740.0,23.66,9
+All leads,30,GL_Search_DataScience_IN,1007779.0,2318,148,21917445.0,21.75,11
+All leads,30,GL_Search_MBA_IN,1297879.26,1859,96,33587397.0,25.88,7
+All leads,30,Meta_Broad_Cloud_IN,911750.02,10024,28,3351978.0,3.68,14
+All leads,30,Meta_LAL_DataScience_IN,839344.97,4645,207,31141387.0,37.1,4
+All leads,30,Meta_Prospecting_AIML_IN,1011384.05,3239,147,29479863.0,29.15,6
+All leads,30,Meta_Prospecting_Cyber_IN,699763.87,2637,116,15678935.0,22.41,10
+All leads,30,Meta_Prospecting_DataScience_IN,1401123.0,4777,169,25376434.0,18.11,12
+All leads,30,Meta_Prospecting_MBA_IN,1108788.7,2786,110,38378444.0,34.61,5
+All leads,30,Meta_Retargeting_AllPrograms_IN,748427.6,3850,263,48882825.0,65.31,2
+Leads up to 16 May,7,GL_Brand_Search_IN,244891.47,2036,172,33430307.0,136.51,1
+Leads up to 16 May,7,GL_Display_Retargeting_IN,417773.88,1740,79,13742838.0,32.9,3
+Leads up to 16 May,7,GL_PMax_AllPrograms_IN,892917.77,2377,54,10559460.0,11.83,13
+Leads up to 16 May,7,GL_Search_AIML_IN,828928.99,1644,81,16226873.0,19.58,8
+Leads up to 16 May,7,GL_Search_Cyber_IN,583776.51,1430,77,10347929.0,17.73,10
+Leads up to 16 May,7,GL_Search_DataScience_IN,756934.62,1760,92,13599663.0,17.97,9
+Leads up to 16 May,7,GL_Search_MBA_IN,975617.65,1436,60,21088241.0,21.62,7
+Leads up to 16 May,7,Meta_Broad_Cloud_IN,690164.09,7525,18,2167405.0,3.14,14
+Leads up to 16 May,7,Meta_LAL_DataScience_IN,624002.3,3653,122,18355911.0,29.42,4
+Leads up to 16 May,7,Meta_Prospecting_AIML_IN,762234.65,2436,99,19860485.0,26.06,5
+Leads up to 16 May,7,Meta_Prospecting_Cyber_IN,526543.7,1977,68,9260637.0,17.59,11
+Leads up to 16 May,7,Meta_Prospecting_DataScience_IN,1049748.31,3909,109,16325607.0,15.55,12
+Leads up to 16 May,7,Meta_Prospecting_MBA_IN,832167.96,2107,62,21626332.0,25.99,6
+Leads up to 16 May,7,Meta_Retargeting_AllPrograms_IN,562520.88,2883,142,25341199.0,45.05,2
+Leads up to 16 May,13,GL_Brand_Search_IN,244891.47,2036,210,40072872.0,163.64,1
+Leads up to 16 May,13,GL_Display_Retargeting_IN,417773.88,1740,97,16992310.0,40.67,3
+Leads up to 16 May,13,GL_PMax_AllPrograms_IN,892917.77,2377,68,13276557.0,14.87,13
+Leads up to 16 May,13,GL_Search_AIML_IN,828928.99,1644,92,18401033.0,22.2,10
+Leads up to 16 May,13,GL_Search_Cyber_IN,583776.51,1430,100,13410247.0,22.97,8
+Leads up to 16 May,13,GL_Search_DataScience_IN,756934.62,1760,107,15799228.0,20.87,11
+Leads up to 16 May,13,GL_Search_MBA_IN,975617.65,1436,72,25209813.0,25.84,7
+Leads up to 16 May,13,Meta_Broad_Cloud_IN,690164.09,7525,21,2524386.0,3.66,14
+Leads up to 16 May,13,Meta_LAL_DataScience_IN,624002.3,3653,156,23504771.0,37.67,4
+Leads up to 16 May,13,Meta_Prospecting_AIML_IN,762234.65,2436,119,23830400.0,31.26,5
+Leads up to 16 May,13,Meta_Prospecting_Cyber_IN,526543.7,1977,89,12044676.0,22.87,9
+Leads up to 16 May,13,Meta_Prospecting_DataScience_IN,1049748.31,3909,138,20731718.0,19.75,12
+Leads up to 16 May,13,Meta_Prospecting_MBA_IN,832167.96,2107,74,25771938.0,30.97,6
+Leads up to 16 May,13,Meta_Retargeting_AllPrograms_IN,562520.88,2883,183,33105953.0,58.85,2
+Leads up to 16 May,14,GL_Brand_Search_IN,244891.47,2036,212,40342128.0,164.73,1
+Leads up to 16 May,14,GL_Display_Retargeting_IN,417773.88,1740,100,17515519.0,41.93,3
+Leads up to 16 May,14,GL_PMax_AllPrograms_IN,892917.77,2377,68,13276557.0,14.87,13
+Leads up to 16 May,14,GL_Search_AIML_IN,828928.99,1644,95,18992822.0,22.91,10
+Leads up to 16 May,14,GL_Search_Cyber_IN,583776.51,1430,102,13689249.0,23.45,8
+Leads up to 16 May,14,GL_Search_DataScience_IN,756934.62,1760,108,15958180.0,21.08,11
+Leads up to 16 May,14,GL_Search_MBA_IN,975617.65,1436,72,25209813.0,25.84,7
+Leads up to 16 May,14,Meta_Broad_Cloud_IN,690164.09,7525,21,2524386.0,3.66,14
+Leads up to 16 May,14,Meta_LAL_DataScience_IN,624002.3,3653,157,23661093.0,37.92,4
+Leads up to 16 May,14,Meta_Prospecting_AIML_IN,762234.65,2436,119,23830400.0,31.26,6
+Leads up to 16 May,14,Meta_Prospecting_Cyber_IN,526543.7,1977,91,12324370.0,23.41,9
+Leads up to 16 May,14,Meta_Prospecting_DataScience_IN,1049748.31,3909,139,20882052.0,19.89,12
+Leads up to 16 May,14,Meta_Prospecting_MBA_IN,832167.96,2107,75,26133184.0,31.4,5
+Leads up to 16 May,14,Meta_Retargeting_AllPrograms_IN,562520.88,2883,185,33440101.0,59.45,2
+Leads up to 16 May,30,GL_Brand_Search_IN,244891.47,2036,233,44133716.0,180.22,1
+Leads up to 16 May,30,GL_Display_Retargeting_IN,417773.88,1740,105,18306949.0,43.82,3
+Leads up to 16 May,30,GL_PMax_AllPrograms_IN,892917.77,2377,72,14015043.0,15.7,13
+Leads up to 16 May,30,GL_Search_AIML_IN,828928.99,1644,103,20602671.0,24.85,9
+Leads up to 16 May,30,GL_Search_Cyber_IN,583776.51,1430,108,14517691.0,24.87,8
+Leads up to 16 May,30,GL_Search_DataScience_IN,756934.62,1760,114,16831489.0,22.24,11
+Leads up to 16 May,30,GL_Search_MBA_IN,975617.65,1436,77,27006487.0,27.68,7
+Leads up to 16 May,30,Meta_Broad_Cloud_IN,690164.09,7525,23,2760857.0,4.0,14
+Leads up to 16 May,30,Meta_LAL_DataScience_IN,624002.3,3653,167,25130949.0,40.27,4
+Leads up to 16 May,30,Meta_Prospecting_AIML_IN,762234.65,2436,124,24852154.0,32.6,6
+Leads up to 16 May,30,Meta_Prospecting_Cyber_IN,526543.7,1977,94,12735893.0,24.19,10
+Leads up to 16 May,30,Meta_Prospecting_DataScience_IN,1049748.31,3909,149,22385742.0,21.32,12
+Leads up to 16 May,30,Meta_Prospecting_MBA_IN,832167.96,2107,83,28913438.0,34.74,5
+Leads up to 16 May,30,Meta_Retargeting_AllPrograms_IN,562520.88,2883,195,35083569.0,62.37,2
+Leads up to 16 May,45,GL_Brand_Search_IN,244891.47,2036,245,46217918.0,188.73,1
+Leads up to 16 May,45,GL_Display_Retargeting_IN,417773.88,1740,111,19800119.0,47.39,3
+Leads up to 16 May,45,GL_PMax_AllPrograms_IN,892917.77,2377,75,14484582.0,16.22,13
+Leads up to 16 May,45,GL_Search_AIML_IN,828928.99,1644,106,21196703.0,25.57,9
+Leads up to 16 May,45,GL_Search_Cyber_IN,583776.51,1430,114,15298830.0,26.21,8
+Leads up to 16 May,45,GL_Search_DataScience_IN,756934.62,1760,116,17135422.0,22.64,11
+Leads up to 16 May,45,GL_Search_MBA_IN,975617.65,1436,80,28052719.0,28.75,7
+Leads up to 16 May,45,Meta_Broad_Cloud_IN,690164.09,7525,23,2760857.0,4.0,14
+Leads up to 16 May,45,Meta_LAL_DataScience_IN,624002.3,3653,170,25586560.0,41.0,4
+Leads up to 16 May,45,Meta_Prospecting_AIML_IN,762234.65,2436,128,25689640.0,33.7,6
+Leads up to 16 May,45,Meta_Prospecting_Cyber_IN,526543.7,1977,97,13140862.0,24.96,10
+Leads up to 16 May,45,Meta_Prospecting_DataScience_IN,1049748.31,3909,152,22829480.0,21.75,12
+Leads up to 16 May,45,Meta_Prospecting_MBA_IN,832167.96,2107,85,29605687.0,35.58,5
+Leads up to 16 May,45,Meta_Retargeting_AllPrograms_IN,562520.88,2883,208,37618183.0,66.87,2

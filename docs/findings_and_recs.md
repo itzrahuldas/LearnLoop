@@ -6,7 +6,7 @@ LearnLoop spent INR 129.67 lakh on paid media in H1 2026 and generated 1,955 cam
 
 The account is not uniformly healthy. The best scalable campaign, Meta_LAL_DataScience_IN, delivers 34.79x ROAS at INR 181 CPL, while Meta_Broad_Cloud_IN delivers only 3.42x ROAS despite a very cheap INR 91 CPL. That spread points to a clear budget reallocation opportunity.
 
-First-touch, lead-date attribution is used with a 13-day window based on the observed P90 lead-to-enrolment gap. This excludes 283 late matched enrolments and 30 orphan enrolments from campaign-attributed metrics; both remain in `data/output/enrolment_attribution_reconciliation.csv`.
+First-touch, lead-date attribution is used with a 13-day window based on the observed P90 lead-to-enrolment gap. This excludes 283 late matched enrolments and 30 orphan enrolments from campaign-attributed metrics; both remain in `data/output/enrolment_attribution_reconciliation.csv`. The advice is the same with other windows: see [attribution_window.md](attribution_window.md).
 
 ## Visual Diagnostics
 
@@ -43,7 +43,7 @@ THE NUMBERS:
 
 THE ACTION:
 
-Shift 10-15% of budget from underperforming broad/PMax campaigns into this campaign, and launch one or two additional lookalike seed tests based on enrolled Data Science learners.
+Move the budget of Meta_Broad_Cloud_IN into this campaign in steps, and stop when an extra enrolment costs more than the paid average. Launch one or two additional lookalike seed tests based on enrolled Data Science learners.
 
 THE RATIONALE:
 
