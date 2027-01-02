@@ -3,3 +3,5 @@
 *.png binary
 *.xlsx binary
 *.ipynb text eol=lf
+# GitHub counts the Python code, not the notebook output
+*.ipynb linguist-documentation
